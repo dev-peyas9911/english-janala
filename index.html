@@ -25,7 +25,123 @@
 </head>
 
 <body>
-    <h1>Testing</h1>
+    <!-- Header starts here -->
+    <header>
+        <div class="navbar bg-base-100 shadow-sm">
+            <div class="navbar-start">
+                <div class="dropdown">
+                    <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h8m-8 6h16" />
+                        </svg>
+                    </div>
+                    <ul tabindex="0"
+                        class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
+                        <button class="btn btn-outline btn-primary"><i
+                                class="fa-solid fa-circle-question"></i>FAQ</button>
+                        <button class="btn btn-outline btn-primary"><i class="fa-solid fa-book-open"></i>Learn</button>
+                        <button class="btn btn-outline btn-primary"><i class="fa-solid fa-right-from-bracket"></i>Log
+                            Out</button>
+                    </ul>
+                </div>
+                <span class="text-lg font-bold">English</span>
+                <img src="./assets/logo.png" alt="A logo">
+                <span class="text-lg font-semibold font-siliguri">জানালা</span>
+            </div>
+            <div class="navbar-end hidden lg:flex">
+                <ul class="menu menu-horizontal px-1 space-x-4">
+                    <button class="btn btn-outline btn-primary"><i class="fa-solid fa-circle-question"></i>FAQ</button>
+                    <button class="btn btn-outline btn-primary"><i class="fa-solid fa-book-open"></i>Learn</button>
+                    <button class="btn btn-outline btn-primary"><i class="fa-solid fa-right-from-bracket"></i>Log
+                        Out</button>
+                </ul>
+            </div>
+        </div>
+    </header>
+    <main>
+        <!-- Banner section starts here -->
+        <section class="flex flex-col-reverse md:flex-row w-11/12 mx-auto items-center gap-5">
+            <div class="content flex-1 text-center md:text-start">
+                <h2 class="text-5xl font-bold mb-6"><span class="text-[#00BCFF]">English</span> is Easy!!</h2>
+                <p class="text-[#18181B] font-siliguri mb-6">আজ থেকেই আপনার ভাষা শেখার যাত্রা শুরু করুন। আপনি যদি নতুন
+                    হন অথবা আপনার দক্ষতা বাড়াতে চান, আমাদের Interactive Lessons আপনাকে নিয়ে যাবে অন্য একটি Level এ</p>
+                <input type="text" name="name" id="name" placeholder="Enter Your Name"
+                    class="mb-3  border-1 border-[#18181B20] p-3"> <br>
+                <input type="password" name="password" id="password" placeholder="password"
+                    class="mb-3 border-1 border-[#18181B20] p-3"> <br>
+                <button class="btn btn-primary">Get Started</button>
+            </div>
+            <div class="image flex-1">
+                <img src="./assets/hero-student.png" alt="A hero image for banner">
+            </div>
+        </section>
+        <!-- Level section starts here -->
+        <section class="my-10">
+            <h2 class="text-3xl font-bold mb-6 text-center"><span class="text-[#00BCFF]">Let's</span> Learn Vocabularies
+            </h2>
+            <div id="lessons-container" class="flex flex-wrap justify-center gap-4">
+                <!-- Dynamically added lessons from js file -->
+            </div>
+        </section>
+        <!-- spinner section starts here -->
+        <section id="spinner" class="flex justify-center items-center hidden">
+            <span class="loading loading-dots loading-xl"></span>
+        </section>
+        <!-- search section starts here -->
+        <section class="flex justify-center">
+            <div class="join">
+                <div>
+                    <label class="input validator join-item">
+                        <input id="input-search" type="text" placeholder="search word" required />
+                    </label>
+                </div>
+                <button id="btn-search" class="btn btn-primary join-item">Search Word</button>
+            </div>
+        </section>
+        <!-- word container section starts here -->
+        <section id="level-word-container"
+            class="bg-gray-100 p-5 w-11/12 mx-auto my-10 rounded-lg grid grid-cols-3 gap-5">
+            <!-- <div class="bg-white text-center py-10 px-5 rounded-xl shadow-sm">
+                <h2>Eager</h2>
+                <p>Meaning /Pronounciation</p>
+                <p>"আগ্রহী / ইগার"</p>
+            </div> -->
+            <div class="col-span-3 text-center bg-[#a8bed4] space-y-4 rounded-lg py-5">
+                <p class="font-siliguri text-[#79716B] text-lg">আপনি এখনো কোন Lesson Select করেন ন</p>
+                <h2 class="text-[#292524] text-4xl">একটি Lesson Select করুন।</h2>
+            </div>
+        </section>
+
+        <!-- Open the modal using ID.showModal() method -->
+        <!-- <button class="btn" onclick="my_modal_5.showModal()">open modal</button> -->
+        <dialog id="my_modal_5" class="modal modal-bottom sm:modal-middle">
+            <div class="modal-box space-y-3">
+                <div id="details-container" class="space-y-3">
+                    <!-- <h2 class="font-bold">Eager(<i class="fa-solid fa-microphone-lines"></i>:ইগার)</h2>
+                    <div>
+                        <h2 class="font-bold">Meaning</h2>
+                        <p>আগ্রহী</p>
+                    </div>
+                    <div>
+                        <h2 class="font-bold">Example</h2>
+                        <p>The kids were eager to open their gifts.</p>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-lg">সমার্থক শব্দ গুলো</h2>
+                        <p></p>
+                    </div> -->
+                </div>
+                <div class="modal-action">
+                    <form method="dialog">
+                        <!-- if there is a button in form, it will close the modal -->
+                        <button class="btn">Close</button>
+                    </form>
+                </div>
+            </div>
+        </dialog>
+    </main>
     <script src="./main.js"></script>
 </body>
 
